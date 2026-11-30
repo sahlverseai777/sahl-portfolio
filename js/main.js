@@ -285,6 +285,19 @@ document.addEventListener('DOMContentLoaded', () => {
       conceptBrief: 'Crafted as a high-end food & beverage product commercial. Claude assisted in script pacing and sensory appetite-appeal prompting, while Flow generated photorealistic fluid chocolate motion and dynamic lighting, perfected in CapCut with crisp sound design.',
       deliverables: ['Cinematic Product Commercial (0:30)', '15s Social Media Reel Cut', 'Ultra HD Product Stills'],
       duration: '0:30'
+    },
+    zodo: {
+      title: 'ZODO',
+      subtitle: 'Dynamic AI Commercial Campaign',
+      category: 'Brand Commercial',
+      year: '2026 Commercial Production',
+      image: 'assets/images/project-zodo.jpg?v=2',
+      video: 'assets/videos/zodo.mp4',
+      tools: ['AI Video Gen', 'AI Voice Clone', 'CapCut'],
+      description: 'A dynamic, high-impact commercial video created for Zodo, featuring AI-powered video generation, creative scene continuity, atmospheric relighting, and commercial visual storytelling.',
+      conceptBrief: 'Crafted as a cutting-edge commercial campaign for Zodo. Utilizing advanced generative video synthesis for fluid motion and photorealistic textures, integrated with AI voice cloning and atmospheric audio sound design in CapCut.',
+      deliverables: ['Full Commercial Spot (0:24)', 'High-CTR Social Media Hooks', '4K Campaign Stills'],
+      duration: '0:24'
     }
   };
 
@@ -723,21 +736,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function checkActiveState() {
       const scrollY = window.pageYOffset;
+      const windowH = window.innerHeight;
       const aboutTop = aboutSectionEl.offsetTop;
-      const startTrigger = Math.max(aboutTop - window.innerHeight * 0.45, 50);
 
-      // Active from Page 2 (About) all the way to last page (Footer)
-      if (scrollY >= startTrigger) {
-        if (!isCanvasActive) {
-          isCanvasActive = true;
-          spaceCanvas.classList.add('is-active');
-        }
-      } else {
-        if (isCanvasActive) {
-          isCanvasActive = false;
-          spaceCanvas.classList.remove('is-active');
-        }
-      }
+      // Continuous seamless space interpolation:
+      // In Hero (scrollY = 0), gentle cosmic ember dust at 0.28 opacity
+      // As user scrolls towards Page 2 (About), it smoothly deepens to 1.0
+      const fadeEnd = Math.max(aboutTop - windowH * 0.15, 300);
+      const progress = Math.min(Math.max(scrollY / fadeEnd, 0), 1);
+      const targetOpacity = 0.28 + progress * 0.72;
+      spaceCanvas.style.opacity = targetOpacity.toFixed(3);
     }
 
     window.addEventListener('scroll', () => {
