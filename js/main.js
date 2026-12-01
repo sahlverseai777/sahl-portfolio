@@ -293,9 +293,9 @@ document.addEventListener('DOMContentLoaded', () => {
       year: '2026 Commercial Production',
       image: 'assets/images/project-zodo.jpg?v=2',
       video: 'assets/videos/zodo.mp4',
-      tools: ['AI Video Gen', 'AI Voice Clone', 'CapCut'],
+      tools: ['Seedance 2.5', 'Claude', 'CapCut'],
       description: 'A dynamic, high-impact commercial video created for Zodo, featuring AI-powered video generation, creative scene continuity, atmospheric relighting, and commercial visual storytelling.',
-      conceptBrief: 'Crafted as a cutting-edge commercial campaign for Zodo. Utilizing advanced generative video synthesis for fluid motion and photorealistic textures, integrated with AI voice cloning and atmospheric audio sound design in CapCut.',
+      conceptBrief: 'Crafted as a cutting-edge commercial campaign for Zodo. Utilizing Claude for creative direction and prompt architecture alongside Seedance 2.5 for fluid motion and photorealistic textures, completed with atmospheric audio sound design in CapCut.',
       deliverables: ['Full Commercial Spot (0:24)', 'High-CTR Social Media Hooks', '4K Campaign Stills'],
       duration: '0:24'
     }
